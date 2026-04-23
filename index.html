@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HSC Weekly Manager Meeting</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+:root{--ny:#1B3A5C;--st:#3A6B8C;--ac:#D4A843;--bg:#0F1B26;--cd:#152736;--al:#1A3044;--sf:#1E3A52;--bd:#2A4A66;--tx:#E4EAF0;--mt:#8BA3B8;--dm:#4E6E88;--wh:#fff;--ok:#4CAF50;--wn:#F0A030;--dn:#D94040;--pl:#2196F3;--up:#FF5722;--sr:#9C27B0}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--tx);font-family:'Segoe UI',system-ui,sans-serif}button{font-family:inherit;cursor:pointer}input,textarea,select{font-family:inherit}
+header{background:var(--ny);border-bottom:3px solid var(--ac);padding:16px 20px}
+.wrap{max-width:1300px;margin:0 auto}
+.htop{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.htop h1{font-size:18px;font-weight:700;color:var(--wh)}
+.htop p{font-size:11px;color:var(--mt);margin-top:2px}
+.hright{display:flex;gap:8px;align-items:center}
+.hright input{background:var(--cd);border:1px solid var(--bd);color:var(--tx);padding:6px 10px;border-radius:6px;font-size:12px}
+.savebtn{background:var(--ac);color:var(--ny);padding:7px 18px;border-radius:6px;border:none;font-weight:700;font-size:13px}
+.tabs{display:flex;gap:4px;margin-top:12px}
+.tabs button{padding:6px 14px;border-radius:6px;font-size:12px;border:1px solid var(--bd);background:transparent;color:var(--mt)}
+.tabs button.on{background:var(--ac);color:var(--ny);border:none;font-weight:700}
+.main{max-width:1300px;margin:0 auto;padding:20px}
+.lay{display:flex;gap:20px}
+.side{width:240px;flex-shrink:0}
+.sticky{position:sticky;top:20px}
+.pnl{background:var(--cd);border-radius:10px;padding:12px;border:1px solid var(--bd);margin-bottom:12px}
+.ptitle{font-size:10px;font-weight:700;color:var(--ac);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.ulbl{font-size:10px;color:var(--dm);margin-bottom:4px}
+.udate{background:var(--sf);border:1px solid var(--bd);color:var(--tx);padding:5px 8px;border-radius:4px;font-size:11px;width:100%;margin-bottom:8px}
+.ubtn{width:100%;background:var(--sf);color:var(--tx);border:1px dashed var(--bd);padding:9px 10px;border-radius:6px;font-size:11px;text-align:left;margin-bottom:6px}
+.uok{display:block;font-size:10px;color:var(--ok);margin-top:4px}
+.tbtn{display:block;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:6px;padding:5px 8px;margin-bottom:1px;color:var(--mt);font-size:11px}
+.tbtn.on{background:var(--sf);border-color:rgba(212,168,67,.27);color:var(--wh);font-weight:600}
+.tbtn small{font-size:10px;color:var(--dm);display:block}
+.cnt{flex:1;min-width:0}
+.sec{background:var(--cd);border-radius:10px;padding:14px 18px;margin-bottom:12px;border:1px solid var(--bd)}
+.sec.head{border-left:4px solid var(--ac)}
+.sec h2{font-size:17px;font-weight:700;color:var(--wh)}
+.sec h3{font-size:13px;font-weight:700;color:var(--ac);margin-bottom:10px}
+.attg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.attl{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:6px;background:var(--sf);border:1px solid var(--bd);cursor:pointer}
+.attl.ck{background:rgba(76,175,80,.06);border-color:rgba(76,175,80,.27)}
+.attl .nm{font-size:12px;font-weight:600;color:var(--mt)}.attl.ck .nm{color:var(--wh)}
+.attl .ti{font-size:10px;color:var(--dm)}.attl input{accent-color:var(--ok)}
+.trow{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid rgba(42,74,102,.13)}
+.trow select{width:110px;flex-shrink:0;background:var(--sf);border:1px solid var(--bd);border-radius:4px;padding:3px;font-size:11px;color:var(--mt)}
+.fg{margin-bottom:12px}.fg label{display:block;font-size:11px;font-weight:600;color:var(--mt);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px}
+.fg input,.fg textarea{width:100%;background:var(--sf);border:1px solid var(--bd);color:var(--tx);padding:8px 10px;border-radius:6px;font-size:12px}.fg textarea{resize:vertical}
+.fg input:focus,.fg textarea:focus{outline:none;border-color:var(--ac)}
+.ox{overflow-x:auto}
+table.dep{width:100%;border-collapse:collapse;font-size:10px;min-width:700px}
+table.dep th{padding:4px 5px;color:var(--ac);font-weight:600;font-size:9px;white-space:nowrap;border-bottom:2px solid var(--ac);text-align:right}
+table.dep th:first-child{text-align:left}
+table.dep td{padding:3px 5px;text-align:right}table.dep td:first-child{text-align:left;font-weight:500}
+table.dep tbody tr{border-bottom:1px solid rgba(42,74,102,.2)}
+table.dep tfoot tr{border-top:2px solid var(--ac);font-weight:700}
+.kpg{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-top:14px}
+.kp{background:var(--bg);border-radius:6px;padding:10px 6px;text-align:center}
+.kp b{font-size:16px;font-weight:700;color:var(--wh);display:block}.kp b.w{color:var(--dn)}
+.kp small{font-size:9px;color:var(--dm);font-weight:600;text-transform:uppercase}
+.drow{margin-bottom:6px;border:1px solid var(--bd);border-radius:8px;overflow:hidden}
+.dhdr{width:100%;display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border:none;font-family:inherit;color:var(--tx);cursor:pointer}
+.obar{display:flex;height:4px}.osub{display:flex;gap:10px;padding:4px 12px;background:var(--bg);font-size:10px}
+table.emp{width:100%;border-collapse:collapse;font-size:11px}
+table.emp th{text-align:center;padding:3px 6px;border-bottom:1px solid rgba(212,168,67,.27);color:var(--ac);font-size:10px}
+table.emp th:first-child{text-align:left}table.emp td{padding:4px 6px;text-align:center}table.emp td:first-child{text-align:left}
+.gtot{margin-top:10px;background:var(--sf);border-radius:8px;padding:10px 14px;display:flex;gap:16px;flex-wrap:wrap;font-size:11px;font-weight:600}
+.aw{background:var(--cd);border-radius:12px;overflow:hidden;border:1px solid var(--bd)}
+.abn{background:var(--ny);padding:24px 28px;border-bottom:3px solid var(--ac)}.abn h1{font-size:20px;font-weight:800;color:var(--wh)}
+.abdy{padding:20px 28px}
+.atop{margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid rgba(42,74,102,.19)}
+.atop:last-child{border-bottom:none}
+.asec{background:var(--sf);border-radius:8px;padding:12px;margin:8px 0}
+.ast{font-size:10px;font-weight:700;color:var(--ac);text-transform:uppercase;margin-bottom:6px}
+.aftr{border-top:1px solid var(--bd);padding:12px 28px;background:var(--al);display:flex;justify-content:space-between;font-size:11px;color:var(--dm)}
+.argr{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.arcd{background:var(--cd);border:1px solid var(--bd);border-left:4px solid var(--ac);border-radius:10px;padding:16px;position:relative}
+.toast{position:fixed;top:16px;right:16px;z-index:99;padding:10px 20px;border-radius:8px;color:#fff;font-size:13px;font-weight:600;background:var(--ok);animation:tIn .25s ease}
+@keyframes tIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:800px){.lay{flex-direction:column}.side{width:100%}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+var ATTS=[{n:"Matt McPhee",t:"Director of Mining Ops"},{n:"Donnie Patterson",t:"Operations Manager"},{n:"Brian Piland",t:"2nd Shift Manager"},{n:"Mario Enriquez",t:"2nd Shift UG Leadman"},{n:"Jeremy Sanchez",t:"2nd Shift TS Leadman"},{n:"Kevin Dilli",t:"1st Shift TS Leadman"},{n:"Terry Reed",t:"1st Shift UG Leadman"},{n:"Biggs",t:"UG Maintenance Leadman"}];
+
+// Default dept/employee data (from the pre-loaded HSC Department Analysis)
+var DEF_DEPTS=[{id:"HQ",fn:"Administration",emp:6,reg:384,ot:45.11,tot:429.11,pct:10.5,st:"Monitor",avgOt:7.52,otE:2095,otP:241,annP:11573},{id:"HTI",fn:"Transport/Trucking",emp:5,reg:160,ot:47.93,tot:207.93,pct:23.1,st:"Critical",avgOt:9.59,otE:2317,otP:786,annP:37746},{id:"TSM1",fn:"Topside Maintenance",emp:4,reg:112,ot:26.5,tot:138.5,pct:19.1,st:"Critical",avgOt:6.63,otE:1208,otP:410,annP:19701},{id:"TSP1",fn:"Topside Prod 1st",emp:9,reg:279,ot:47.5,tot:326.5,pct:14.5,st:"Warning",avgOt:5.28,otE:2041,otP:704,annP:33787},{id:"TSP2",fn:"Topside Prod 2nd",emp:8,reg:255.3,ot:27.9,tot:283.2,pct:9.9,st:"Monitor",avgOt:3.49,otE:1200,otP:429,annP:20580},{id:"UGM1",fn:"UG Maintenance",emp:8,reg:256,ot:51.6,tot:307.6,pct:16.8,st:"Critical",avgOt:6.45,otE:2447,otP:805,annP:38636},{id:"UGP1",fn:"UG Production 1st",emp:8,reg:238.5,ot:52.3,tot:290.8,pct:18.0,st:"Critical",avgOt:6.54,otE:2264,otP:798,annP:38291},{id:"UGP2",fn:"UG Production 2nd",emp:9,reg:256,ot:46.1,tot:302.1,pct:15.3,st:"Critical",avgOt:5.12,otE:1894,otP:623,annP:29904}];
+var DEF_TOT={emp:57,reg:1940.8,ot:344.94,tot:2285.74,pct:15.1,avgOt:6.05,otE:15466,otP:4796,annP:230218};
+var DEF_EMPS=[{n:"Shinkle, Anna M",d:"HQ",r:72,o:21.58},{n:"Kelley, Anthony D",d:"HQ",r:72,o:12.17},{n:"Crose, Debra L",d:"HQ",r:64,o:6.97},{n:"Pruitt, Shelley R",d:"HQ",r:32,o:4.39},{n:"Patterson, Donnie E",d:"HQ",r:72,o:0},{n:"Piland, Brian C",d:"HQ",r:72,o:0},{n:"Graves, Austin L",d:"HTI",r:32,o:16.69},{n:"Thompson, David L",d:"HTI",r:32,o:16.68},{n:"Murray, Cole W",d:"HTI",r:32,o:7.62},{n:"Daniels, Phillip W",d:"HTI",r:32,o:5.1},{n:"Johnson, Douglas C",d:"HTI",r:32,o:1.84},{n:"Hawver, Jack",d:"TSM1",r:24,o:8.5},{n:"Fast, Shawn",d:"TSM1",r:32,o:7},{n:"Ojeda, Vernon",d:"TSM1",r:24,o:7},{n:"Couts, Ronnie L",d:"TSM1",r:32,o:4},{n:"Stapleton, Joshua T",d:"TSP1",r:32,o:9},{n:"Dilli, Kevin L",d:"TSP1",r:32,o:8},{n:"Clark, Xavier L",d:"TSP1",r:32,o:6},{n:"Watkins, Kennith M",d:"TSP1",r:24,o:5},{n:"Penner, Keith A",d:"TSP1",r:32,o:4.5},{n:"Dunigan, Nathan",d:"TSP1",r:32,o:4},{n:"Ford, Larry G",d:"TSP1",r:32,o:4},{n:"Janzen, Stuart J",d:"TSP1",r:32,o:4},{n:"Baldwin, Derek",d:"TSP1",r:31,o:3},{n:"Hackney, Devon J",d:"TSP2",r:32,o:8.3},{n:"Heitschmidt, Chance J",d:"TSP2",r:32,o:4.6},{n:"Sanchez, Jeremy R",d:"TSP2",r:31.3,o:4.5},{n:"Didomenico, Dominic I",d:"TSP2",r:32,o:2.8},{n:"Peterson, Cristian M",d:"TSP2",r:32,o:2.3},{n:"Yager, Kobe C",d:"TSP2",r:32,o:2.3},{n:"Duncan, Dalton C",d:"TSP2",r:32,o:2.1},{n:"Murray, Daniel R",d:"TSP2",r:32,o:1},{n:"Clark, Johnathan L",d:"UGM1",r:32,o:10.7},{n:"Loyd, Andrew H",d:"UGM1",r:32,o:8},{n:"Ray, Randy",d:"UGM1",r:32,o:7.7},{n:"Howell, Joshua L",d:"UGM1",r:32,o:6},{n:"Wright, Justin T",d:"UGM1",r:32,o:6},{n:"Burns, Michael D",d:"UGM1",r:32,o:4.5},{n:"Waymire, David A",d:"UGM1",r:32,o:4.5},{n:"Turner, Bryan L",d:"UGM1",r:32,o:4.2},{n:"Angel, Kevin W",d:"UGP1",r:32,o:14.6},{n:"Enriquez, Mario C",d:"UGP1",r:32,o:8.2},{n:"Benford, Reginald",d:"UGP1",r:32,o:8},{n:"Henson, David E",d:"UGP1",r:32,o:6},{n:"Stafford, Michael J",d:"UGP1",r:32,o:6},{n:"Lunney, Gage M",d:"UGP1",r:32,o:4},{n:"Schmedemann, Henry L",d:"UGP1",r:24,o:3},{n:"Lamas, Robert",d:"UGP1",r:22.5,o:2.5},{n:"Stankey, Nicholas",d:"UGP2",r:32,o:8.6},{n:"Tipton, Tyshaun W",d:"UGP2",r:32,o:7.5},{n:"Ford, Mehki J",d:"UGP2",r:32,o:6.7},{n:"Frederick, Ethan M",d:"UGP2",r:32,o:5.5},{n:"Luna, Edward A.",d:"UGP2",r:32,o:5.2},{n:"Wiens, Dawson",d:"UGP2",r:32,o:4.9},{n:"Reed, Terry L",d:"UGP2",r:32,o:4},{n:"Kendall, Paul A.",d:"UGP2",r:32,o:3.7},{n:"Hilderbrand, Aaron D",d:"UGP2",r:0,o:0}];
+
+var TOPICS=[{id:"opening",title:"Opening & Review Action Items",time:"2:00-2:05",lead:"Matt McPhee",flds:[],att:1,act:1},{id:"production",title:"Production Data - KPIs",time:"2:05-2:10",lead:"Matt McPhee",flds:[{k:"tonnage",l:"Actual Produced Tonnage"},{k:"plan",l:"Weekly Plan"},{k:"s1skip",l:"1st Shift Skips"},{k:"s2skip",l:"2nd Shift Skips"},{k:"rail",l:"Railcar Loadout"},{k:"truck",l:"Truck Loadout"},{k:"down",l:"Downtime Events",ta:1},{k:"rm",l:"R&M Events",ta:1},{k:"inv",l:"Inventory Levels",ta:1}]},{id:"ug",title:"Underground Operations",time:"2:10-2:20",lead:"Mario Enriquez / Terry Reed",flds:[{k:"hits",l:"Hits & Misses",ta:1},{k:"equip",l:"Equipment Issues",ta:1},{k:"safety",l:"Safety",ta:1},{k:"improve",l:"Improvement",ta:1}]},{id:"ts",title:"Topside Operations",time:"2:20-2:30",lead:"Kevin Dilli / Jeremy Sanchez",flds:[{k:"hits",l:"Hits & Misses",ta:1},{k:"equip",l:"Equipment Issues",ta:1},{k:"safety",l:"Safety",ta:1},{k:"improve",l:"Improvement",ta:1}]},{id:"safe",title:"Safety & Compliance",time:"2:30-2:40",lead:"Donnie Patterson / Brian Piland",flds:[{k:"msha",l:"MSHA Status",ta:1},{k:"inc",l:"Incidents",ta:1},{k:"pre",l:"Pre-Shift Findings",ta:1},{k:"train",l:"Training Due",ta:1}]},{id:"maint",title:"Maintenance & Equipment",time:"2:40-2:50",lead:"Biggs",flds:[{k:"dt",l:"Downtime",ta:1},{k:"crit",l:"Critical Equipment",ta:1},{k:"parts",l:"Parts on Order",ta:1},{k:"plan",l:"Planned Maintenance",ta:1},{k:"cap",l:"Capital Projects",ta:1}]},{id:"proc",title:"Processing & Shipping",time:"2:50-3:00",lead:"Matt McPhee",flds:[{k:"qc",l:"Quality Control",ta:1},{k:"ship",l:"Shipments",ta:1},{k:"comp",l:"Complaints",ta:1}]},{id:"wf",title:"Workforce & HR",time:"3:00-3:05",lead:"Matt McPhee",flds:[{k:"staff",l:"Staffing",ta:1},{k:"pos",l:"Open Positions",ta:1},{k:"conc",l:"Concerns",ta:1},{k:"sched",l:"Schedule Changes",ta:1}],pay:1},{id:"wrap",title:"Action Items & Wrap-Up",time:"3:05-3:10",lead:"Matt McPhee",flds:[{k:"new",l:"New Action Items",ta:1},{k:"carry",l:"Carry-Forward",ta:1},{k:"pri",l:"Priorities",ta:1},{k:"open",l:"Open Floor",ta:1}]}];
+
+// === MEETING STATE ===
+// Each meeting stores: fd (field data), att (attendance), tasks[], cls (OT classification), disc[] (discussion notes), notesFile, payrollFile, payrollEmps[], payrollDepts[], payrollTot
+var S={view:"input",date:"2026-04-21",active:"opening",xp:{},uploadDate:"2026-04-21",
+  stagedNotes:null,stagedNotesFile:null,stagedPayroll:null,stagedPayrollFile:null};
+var M={fd:{},att:{},tasks:[],cls:{},disc:[],empNotes:{},notesFile:null,payrollFile:null,payrollEmps:null,payrollDepts:null,payrollTot:null};
+
+function freshAtt(){var a={};ATTS.forEach(function(x){a[x.n]=false});return a}
+function freshCls(emps){var c={};(emps||getEmps()).forEach(function(e){c[e.n]=""});return c}
+function getEmps(){return M.payrollEmps||DEF_EMPS}
+function getDepts(){return M.payrollDepts||DEF_DEPTS}
+function getTot(){return M.payrollTot||DEF_TOT}
+
+function el(tag,cn,txt){var e=document.createElement(tag);if(cn)e.className=cn;if(txt!==undefined)e.textContent=txt;return e}
+function elS(tag,style,txt){var e=document.createElement(tag);e.style.cssText=style||"";if(txt!==undefined)e.textContent=txt;return e}
+function money(n){return"$"+n.toLocaleString()}
+function stCol(s){return s==="Critical"?"var(--dn)":s==="Warning"?"var(--wn)":s==="Healthy"?"var(--ok)":"var(--ac)"}
+function fmtD(d){return new Date(d+"T12:00:00").toLocaleDateString("en-US",{weekday:"long",year:"numeric",month:"long",day:"numeric"})}
+function toast(m){var t=el("div","toast",m);document.body.appendChild(t);setTimeout(function(){t.remove()},3000)}
+
+// === STORAGE ===
+function sKey(d){return"hsc:"+d}
+function saveMeeting(){
+  localStorage.setItem(sKey(S.date),JSON.stringify(M));
+  var keys=JSON.parse(localStorage.getItem("hsc-keys")||"[]");
+  if(keys.indexOf(sKey(S.date))<0){keys.push(sKey(S.date));keys.sort().reverse();localStorage.setItem("hsc-keys",JSON.stringify(keys))}
+  toast("Saved: "+fmtD(S.date));
+}
+function loadMeeting(d){
+  var raw=localStorage.getItem(sKey(d));
+  if(raw){var p=JSON.parse(raw);M.fd=p.fd||{};M.att=p.att||freshAtt();M.tasks=p.tasks||[];M.cls=p.cls||{};M.disc=p.disc||[];M.empNotes=p.empNotes||{};M.notesFile=p.notesFile||null;M.payrollFile=p.payrollFile||null;M.payrollEmps=p.payrollEmps||null;M.payrollDepts=p.payrollDepts||null;M.payrollTot=p.payrollTot||null;return true}
+  // No saved data for this date — start fresh but carry forward incomplete tasks from prior meeting
+  M.fd={};M.att=freshAtt();M.tasks=[];M.cls=freshCls();M.disc=[];M.empNotes={};M.notesFile=null;M.payrollFile=null;M.payrollEmps=null;M.payrollDepts=null;M.payrollTot=null;
+  // Find the most recent prior meeting
+  var keys=getKeys();var priorKey=null;
+  for(var i=0;i<keys.length;i++){
+    var kd=keys[i].replace("hsc:","");
+    if(kd<d){priorKey=keys[i];break}
+  }
+  if(priorKey){
+    var priorRaw=localStorage.getItem(priorKey);
+    if(priorRaw){
+      var prior=JSON.parse(priorRaw);
+      var priorTasks=prior.tasks||[];
+      var carryOver=[];
+      for(var j=0;j<priorTasks.length;j++){
+        var t=priorTasks[j];
+        if(t.status==="not-started"||t.status==="in-progress"){
+          carryOver.push({t:t.t,ow:t.ow,status:t.status,id:"cf"+Date.now()+j,fromNotes:t.fromNotes,carryForward:true});
+        }
+      }
+      if(carryOver.length>0){
+        M.tasks=carryOver;
+        toast(carryOver.length+" incomplete tasks carried forward from "+priorKey.replace("hsc:",""));
+      }
+    }
+  }
+  return false;
+}
+function getKeys(){return JSON.parse(localStorage.getItem("hsc-keys")||"[]")}
+
+// === PARSERS ===
+function parseNotes(text){
+  var lines=text.split("\n");var tasks=[];var disc=[];var inF=false;var pastH=false;
+  for(var i=0;i<lines.length;i++){
+    var trimmed=lines[i].trim();var lo=trimmed.toLowerCase();
+    if(!trimmed)continue;
+    // Detect follow-up tasks section header
+    if(lo.indexOf("follow-up task")===0||lo.indexOf("follow up task")===0||lo==="follow-up tasks:"){inF=true;continue}
+    // Discussion notes (everything between header and follow-up section)
+    if(!inF){
+      if(lo.indexOf("meeting notes")===0||lo.indexOf("generated by ai")===0){pastH=true;continue}
+      if(pastH){
+        // Accept lines with or without bullet markers
+        var c=trimmed.replace(/^[\s\-*\u2022]+/,"").trim().replace(/\*\*/g,"");
+        if(c.length>5)disc.push(c);
+      }
+    }
+    // Follow-up tasks (everything after the header)
+    if(inF){
+      var cl=trimmed.replace(/^[\s\-*\u2022]+/,"").trim().replace(/\*\*/g,"");
+      var ow="";
+      var om=cl.match(/\(([^)]+)\)\s*$/);
+      if(om){ow=om[1].trim();cl=cl.replace(/\(([^)]+)\)\s*$/,"").trim()}
+      if(cl.length>3)tasks.push({t:cl,ow:ow,status:"not-started",id:"n"+Date.now()+i,fromNotes:true});
+    }
+  }
+  return{tasks:tasks,disc:disc};
+}
+
+function parseXlsx(arrayBuf){
+  try{
+    var wb=XLSX.read(new Uint8Array(arrayBuf),{type:"array"});
+    // Find the best sheet: prefer most recent "HSC - MM.DD" tab, then "HSC Department Analysis"
+    var sn=null;var hscTabs=[];
+    for(var i=0;i<wb.SheetNames.length;i++){
+      var nm=wb.SheetNames[i];
+      // Match "HSC - MM.DD" pattern (weekly tabs)
+      if(nm.match(/^HSC\s*-\s*\d{2}\.\d{2}$/i)){hscTabs.push(nm)}
+      // Match old "HSC Department Analysis" format
+      if(!sn&&nm.toLowerCase().indexOf("hsc")>=0&&nm.toLowerCase().indexOf("department")>=0){sn=nm}
+    }
+    // Sort weekly tabs by date descending, pick most recent
+    if(hscTabs.length>0){
+      hscTabs.sort(function(a,b){
+        var da=a.match(/(\d{2})\.(\d{2})/);var db=b.match(/(\d{2})\.(\d{2})/);
+        if(!da||!db)return 0;
+        var va=parseInt(da[1])*100+parseInt(da[2]);var vb=parseInt(db[1])*100+parseInt(db[2]);
+        return vb-va;
+      });
+      sn=hscTabs[0];
+    }
+    if(!sn){for(var j=0;j<wb.SheetNames.length;j++){if(wb.SheetNames[j].toLowerCase().indexOf("hsc")>=0){sn=wb.SheetNames[j];break}}}
+    if(!sn)sn=wb.SheetNames[0];
+    var rows=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:""});
+
+    // Map dept name prefixes to standard IDs
+    function deptId(name){
+      var c=String(name).trim();
+      if(c.indexOf("HQ")===0)return"HQ";if(c.indexOf("HTRANS")===0||c.indexOf("HTI")===0)return"HTI";
+      if(c.indexOf("TSM1")===0)return"TSM1";if(c.indexOf("TSP1")===0)return"TSP1";if(c.indexOf("TSP2")===0)return"TSP2";
+      if(c.indexOf("UGM1")===0)return"UGM1";if(c.indexOf("UGP1")===0)return"UGP1";if(c.indexOf("UGP2")===0)return"UGP2";
+      return"OTH";
+    }
+
+    // Detect if this sheet has the new format (Planned/Unplanned/Structural columns)
+    var hasOtBreakdown=false;
+    for(var r=0;r<Math.min(25,rows.length);r++){
+      var row=rows[r];if(!row)continue;
+      for(var ci=0;ci<row.length;ci++){if(String(row[ci]).indexOf("Planned Hrs")>=0){hasOtBreakdown=true;break}}
+      if(hasOtBreakdown)break;
+    }
+
+    var depts=[];var emps=[];var curDept="";var inDetail=false;
+    for(var r2=0;r2<rows.length;r2++){
+      var row2=rows[r2];if(!row2||row2.length<3)continue;
+      var c0=String(row2[0]||"").trim();if(!c0||c0==="0"||c0==="NaN")continue;
+
+      if(c0.indexOf("EMPLOYEE DETAIL")>=0){inDetail=true;continue}
+
+      // Top summary table
+      if(!inDetail&&c0!=="Location/Department"&&c0!=="TOTAL / WEIGHTED AVG"&&c0.indexOf("SUMIF")<0&&c0.indexOf("HUTCHINSON")<0){
+        var empC=parseFloat(row2[2]);var regH=parseFloat(row2[3]);var otH=parseFloat(row2[4]);
+        if(!isNaN(empC)&&!isNaN(regH)&&!isNaN(otH)&&empC>0){
+          var did=deptId(c0);
+          var totH=parseFloat(row2[5])||0;var pct=parseFloat(row2[6])||0;if(pct<1)pct=Math.round(pct*1000)/10;
+          var st=String(row2[7]||"");
+          if(st.indexOf("Critical")>=0)st="Critical";else if(st.indexOf("Warning")>=0)st="Warning";else if(st.indexOf("Healthy")>=0)st="Healthy";else st="Monitor";
+          depts.push({id:did,fn:String(row2[1]||c0).trim(),emp:Math.round(empC),reg:Math.round(regH*100)/100,ot:Math.round(otH*100)/100,tot:Math.round(totH*100)/100,pct:pct,st:st,
+            avgOt:Math.round((parseFloat(row2[8])||0)*100)/100,otE:Math.round(parseFloat(row2[10])||0),otP:Math.round(parseFloat(row2[11])||0),annP:Math.round(parseFloat(row2[12])||0)});
+        }
+      }
+
+      // Employee detail
+      if(inDetail){
+        if(c0==="Name"||c0==="DEPT TOTAL")continue;
+        var c3=parseFloat(row2[3]);
+        if(isNaN(c3)&&c0.length>5){curDept=deptId(c0);continue}
+        if(curDept&&!isNaN(c3)){
+          var emp={n:c0,d:curDept,r:Math.round((c3||0)*10)/10,o:Math.round((parseFloat(row2[4])||0)*100)/100};
+          // Extract OT breakdown if available
+          if(hasOtBreakdown){
+            emp.otType=String(row2[6]||"").trim();
+            emp.planned=Math.round((parseFloat(row2[7])||0)*100)/100;
+            emp.unplanned=Math.round((parseFloat(row2[8])||0)*100)/100;
+            emp.structural=Math.round((parseFloat(row2[9])||0)*100)/100;
+            emp.notes=String(row2[10]||"").trim();
+          }
+          emps.push(emp);
+        }
+      }
+    }
+
+    // Compute totals
+    var tot={emp:0,reg:0,ot:0,tot:0,pct:0,avgOt:0,otE:0,otP:0,annP:0};
+    depts.forEach(function(d){tot.emp+=d.emp;tot.reg+=d.reg;tot.ot+=d.ot;tot.tot+=d.tot;tot.otE+=d.otE;tot.otP+=d.otP;tot.annP+=d.annP});
+    tot.reg=Math.round(tot.reg*100)/100;tot.ot=Math.round(tot.ot*100)/100;tot.tot=Math.round(tot.tot*100)/100;
+    tot.pct=tot.tot>0?Math.round((tot.ot/tot.tot)*1000)/10:0;
+    tot.avgOt=tot.emp>0?Math.round((tot.ot/tot.emp)*100)/100:0;
+
+    return{depts:depts.length>0?depts:null,emps:emps.length>0?emps:null,tot:depts.length>0?tot:null,sheet:sn,hasOtBreakdown:hasOtBreakdown};
+  }catch(e){return{depts:null,emps:null,tot:null,sheet:null,hasOtBreakdown:false}}
+}
+
+// === OT CALCULATIONS ===
+function calcDeptTots(){
+  var t={};getDepts().forEach(function(d){t[d.id]={pl:0,unp:0,str:0,uc:0}});
+  getEmps().forEach(function(e){var c=M.cls[e.n];var dk=e.d;if(!t[dk])t[dk]={pl:0,unp:0,str:0,uc:0};
+    if(c==="planned")t[dk].pl+=e.o;else if(c==="unplanned")t[dk].unp+=e.o;else if(c==="structural")t[dk].str+=e.o;else t[dk].uc+=e.o});
+  return t;
+}
+function calcGrand(dt){var g={pl:0,unp:0,str:0};Object.keys(dt).forEach(function(k){g.pl+=dt[k].pl;g.unp+=dt[k].unp;g.str+=dt[k].str});return g}
+
+// === RENDER ===
+function R(){
+  var app=document.getElementById("app");app.innerHTML="";
+
+  // Header
+  var hdr=el("header");var w=el("div","wrap");
+  var top=el("div","htop");var lf=document.createElement("div");
+  lf.innerHTML="<h1>Hutchinson Salt Co.</h1><p>Weekly Manager Meeting - Tuesdays at 2:00 PM</p>";
+  var rt=el("div","hright");
+  var di=document.createElement("input");di.type="date";di.value=S.date;di.onchange=function(){S.date=this.value;S.uploadDate=this.value;loadMeeting(this.value);R()};
+  rt.appendChild(di);var sv=el("button","savebtn","Save");sv.onclick=saveMeeting;rt.appendChild(sv);
+  top.appendChild(lf);top.appendChild(rt);w.appendChild(top);
+  var tabs=el("div","tabs");
+  ["input","agenda","archive"].forEach(function(v){var b=el("button","",v==="input"?"Input":v==="agenda"?"Agenda":"Archive");if(S.view===v)b.className="on";b.onclick=function(){S.view=v;R()};tabs.appendChild(b)});
+  w.appendChild(tabs);hdr.appendChild(w);app.appendChild(hdr);
+
+  var main=el("div","main");
+  if(S.view==="input")main.appendChild(inputView());
+  else if(S.view==="agenda")main.appendChild(agendaView());
+  else main.appendChild(archiveView());
+  app.appendChild(main);
+}
+
+// === INPUT VIEW ===
+function inputView(){
+  var lay=el("div","lay");
+
+  // Sidebar
+  var side=el("div","side");var stk=el("div","sticky");
+
+  // Upload panel with staging
+  var up=el("div","pnl");up.appendChild(el("div","ptitle","Upload to Meeting"));
+  up.appendChild(el("div","ulbl","1. Select meeting date:"));
+  var ud=document.createElement("input");ud.type="date";ud.className="udate";ud.value=S.uploadDate;ud.onchange=function(){S.uploadDate=this.value;R()};up.appendChild(ud);
+  up.appendChild(elS("div","font-size:10px;color:var(--ac);margin-bottom:10px;font-weight:600","Target: "+fmtD(S.uploadDate)));
+
+  // --- Notes file picker ---
+  up.appendChild(el("div","ulbl","2. Select prior meeting notes:"));
+  var nfi=document.createElement("input");nfi.type="file";nfi.accept=".docx";nfi.style.display="none";
+  nfi.onchange=function(e){
+    var file=e.target.files[0];if(!file){return}
+    var rdr=new FileReader();rdr.onload=function(ev){
+      try{
+        // Use JSZip (bundled in SheetJS) to read docx
+        var zip=new JSZip();
+        zip.loadAsync(ev.target.result).then(function(z){
+          var docXml=z.file("word/document.xml");
+          if(!docXml){toast("Could not read docx file");return}
+          docXml.async("string").then(function(xml){
+            // Strip XML tags, convert paragraph breaks to newlines
+            var text=xml.replace(/<w:p[\s>]/g,"\n<w:p ").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#x2019;/g,"'").replace(/&#x201C;/g,'"').replace(/&#x201D;/g,'"');
+            // Parse the extracted text for tasks and discussion notes
+            S.stagedNotes=parseNotes(text);S.stagedNotesFile=file.name;R();
+          });
+        });
+      }catch(err){toast("Error reading docx: "+err.message)}};
+    rdr.readAsArrayBuffer(file);e.target.value=""};
+  var nb=el("button","ubtn","Choose Notes File (.docx)");
+  nb.onclick=function(){nfi.click()};up.appendChild(nfi);up.appendChild(nb);
+
+  // Notes preview + submit
+  if(S.stagedNotes){
+    var np=elS("div","background:var(--sf);border-radius:6px;padding:10px;margin-bottom:8px;border:1px solid var(--ac)");
+    np.appendChild(elS("div","font-size:11px;font-weight:700;color:var(--ac);margin-bottom:6px","PREVIEW: "+S.stagedNotesFile));
+    np.appendChild(elS("div","font-size:11px;color:var(--ok);margin-bottom:4px",S.stagedNotes.tasks.length+" follow-up tasks found:"));
+    S.stagedNotes.tasks.slice(0,4).forEach(function(t){np.appendChild(elS("div","font-size:10px;color:var(--tx);padding:1px 0;padding-left:8px","- "+t.t.substring(0,60)+(t.t.length>60?"...":"")+" ("+t.ow+")"))});
+    if(S.stagedNotes.tasks.length>4)np.appendChild(elS("div","font-size:10px;color:var(--dm);padding-left:8px","...and "+(S.stagedNotes.tasks.length-4)+" more"));
+    np.appendChild(elS("div","font-size:11px;color:var(--ok);margin-top:6px",S.stagedNotes.disc.length+" discussion notes found"));
+    var nsub=elS("button","width:100%;background:var(--ok);color:var(--wh);border:none;padding:8px;border-radius:6px;font-weight:700;font-size:12px;margin-top:8px","Submit Notes to "+fmtD(S.uploadDate));
+    nsub.onclick=function(){
+      var tgt=S.uploadDate;var raw=localStorage.getItem(sKey(tgt));var mtg=raw?JSON.parse(raw):{fd:{},att:freshAtt(),tasks:[],cls:freshCls(),disc:[]};
+      mtg.tasks=(mtg.tasks||[]).filter(function(t){return!t.fromNotes}).concat(S.stagedNotes.tasks);
+      mtg.disc=S.stagedNotes.disc;mtg.notesFile=S.stagedNotesFile;
+      localStorage.setItem(sKey(tgt),JSON.stringify(mtg));
+      var keys=JSON.parse(localStorage.getItem("hsc-keys")||"[]");if(keys.indexOf(sKey(tgt))<0){keys.push(sKey(tgt));keys.sort().reverse();localStorage.setItem("hsc-keys",JSON.stringify(keys))}
+      S.date=tgt;loadMeeting(tgt);S.active="opening";
+      toast("Submitted: "+S.stagedNotes.tasks.length+" tasks + "+S.stagedNotes.disc.length+" notes into "+fmtD(tgt));
+      S.stagedNotes=null;S.stagedNotesFile=null;R()};
+    np.appendChild(nsub);up.appendChild(np)}
+  // Show current loaded status
+  if(M.notesFile){up.appendChild(elS("div","font-size:10px;color:var(--ok);margin-bottom:6px","Active: "+M.notesFile+" ("+M.tasks.filter(function(t){return t.fromNotes}).length+" tasks, "+M.disc.length+" notes)"))}
+
+  // --- Payroll file picker ---
+  up.appendChild(elS("div","border-top:1px solid var(--bd);margin:10px 0;padding-top:10px"));
+  up.appendChild(el("div","ulbl","3. Select payroll report:"));
+  var pfi=document.createElement("input");pfi.type="file";pfi.accept=".xlsx,.xls";pfi.style.display="none";
+  pfi.onchange=function(e){
+    var file=e.target.files[0];if(!file){return}
+    var rdr=new FileReader();rdr.onload=function(ev){
+      S.stagedPayroll=parseXlsx(ev.target.result);S.stagedPayrollFile=file.name;R()};
+    rdr.readAsArrayBuffer(file);e.target.value=""};
+  var pb=el("button","ubtn","Choose Payroll File (.xlsx)");
+  pb.onclick=function(){pfi.click()};up.appendChild(pfi);up.appendChild(pb);
+
+  // Payroll preview + submit
+  if(S.stagedPayroll){
+    var pp=elS("div","background:var(--sf);border-radius:6px;padding:10px;margin-bottom:8px;border:1px solid var(--ac)");
+    pp.appendChild(elS("div","font-size:11px;font-weight:700;color:var(--ac);margin-bottom:6px","PREVIEW: "+S.stagedPayrollFile));
+    if(S.stagedPayroll.sheet)pp.appendChild(elS("div","font-size:10px;color:var(--dm);margin-bottom:4px","Sheet: "+S.stagedPayroll.sheet+(S.stagedPayroll.hasOtBreakdown?" (has Planned/Unplanned/Structural columns)":"")));
+    if(S.stagedPayroll.depts){
+      pp.appendChild(elS("div","font-size:11px;color:var(--ok);margin-bottom:4px",S.stagedPayroll.depts.length+" departments parsed:"));
+      S.stagedPayroll.depts.forEach(function(d){pp.appendChild(elS("div","font-size:10px;color:var(--tx);padding:1px 0;padding-left:8px",d.fn+" - "+d.emp+" emp, "+d.ot+"h OT ("+d.pct+"%), "+d.st))})}
+    if(S.stagedPayroll.emps)pp.appendChild(elS("div","font-size:11px;color:var(--ok);margin-top:4px",S.stagedPayroll.emps.length+" employees parsed"));
+    if(S.stagedPayroll.tot)pp.appendChild(elS("div","font-size:10px;color:var(--tx);margin-top:2px","Total: "+S.stagedPayroll.tot.emp+" emp, "+S.stagedPayroll.tot.ot+"h OT, "+S.stagedPayroll.tot.pct+"% OT rate"));
+    if(!S.stagedPayroll.emps&&!S.stagedPayroll.depts)pp.appendChild(elS("div","font-size:11px;color:var(--dn)","Could not parse data from this file. Ensure it has an HSC Department Analysis sheet."));
+    if(S.stagedPayroll.emps||S.stagedPayroll.depts){
+      var psub=elS("button","width:100%;background:var(--ok);color:var(--wh);border:none;padding:8px;border-radius:6px;font-weight:700;font-size:12px;margin-top:8px","Submit Payroll to "+fmtD(S.uploadDate));
+      psub.onclick=function(){
+        var tgt=S.uploadDate;var raw=localStorage.getItem(sKey(tgt));var mtg=raw?JSON.parse(raw):{fd:{},att:freshAtt(),tasks:[],cls:{},disc:[]};
+        if(S.stagedPayroll.emps)mtg.payrollEmps=S.stagedPayroll.emps;
+        if(S.stagedPayroll.depts)mtg.payrollDepts=S.stagedPayroll.depts;
+        if(S.stagedPayroll.tot)mtg.payrollTot=S.stagedPayroll.tot;
+        mtg.payrollFile=S.stagedPayrollFile+(S.stagedPayroll.sheet?" ("+S.stagedPayroll.sheet+")":"");
+        mtg.hasOtBreakdown=S.stagedPayroll.hasOtBreakdown;
+        // Set OT classifications from spreadsheet data if available
+        var c=mtg.cls||{};
+        if(S.stagedPayroll.emps)S.stagedPayroll.emps.forEach(function(em){
+          if(em.planned>0)c[em.n]="planned";
+          else if(em.unplanned>0)c[em.n]="unplanned";
+          else if(em.structural>0)c[em.n]="structural";
+          else if(em.otType){var ot=em.otType.toLowerCase();if(ot.indexOf("plan")>=0)c[em.n]="planned";else if(ot.indexOf("unplan")>=0)c[em.n]="unplanned";else if(ot.indexOf("struct")>=0)c[em.n]="structural";else if(!c[em.n])c[em.n]=""}
+          else if(!c[em.n])c[em.n]=""});
+        mtg.cls=c;
+        // Seed employee notes from spreadsheet Notes column
+        var en=mtg.empNotes||{};
+        if(S.stagedPayroll.emps)S.stagedPayroll.emps.forEach(function(em){
+          if(em.notes&&em.notes.length>0)en[em.n]=em.notes;
+          else if(!en[em.n])en[em.n]=""});
+        mtg.empNotes=en;
+        localStorage.setItem(sKey(tgt),JSON.stringify(mtg));
+        var keys=JSON.parse(localStorage.getItem("hsc-keys")||"[]");if(keys.indexOf(sKey(tgt))<0){keys.push(sKey(tgt));keys.sort().reverse();localStorage.setItem("hsc-keys",JSON.stringify(keys))}
+        S.date=tgt;loadMeeting(tgt);S.active="wf";
+        var msg=(S.stagedPayroll.emps?S.stagedPayroll.emps.length+" employees":"")+(S.stagedPayroll.depts?" + "+S.stagedPayroll.depts.length+" depts":"")+" from "+S.stagedPayroll.sheet+" submitted to "+fmtD(tgt);
+        toast(msg);S.stagedPayroll=null;S.stagedPayrollFile=null;R()};
+      pp.appendChild(psub)}
+    up.appendChild(pp)}
+  // Show current loaded status
+  if(M.payrollFile){up.appendChild(elS("div","font-size:10px;color:var(--ok);margin-bottom:6px","Active: "+M.payrollFile))}
+
+  stk.appendChild(up);
+
+  // Topic nav
+  var nav=el("div","pnl");nav.appendChild(el("div","ptitle","Topics"));
+  TOPICS.forEach(function(tp){var b=el("button","tbtn"+(S.active===tp.id?" on":""));b.appendChild(document.createTextNode(tp.title));b.appendChild(el("small","",tp.time));b.onclick=function(){S.active=tp.id;R()};nav.appendChild(b)});
+  stk.appendChild(nav);side.appendChild(stk);lay.appendChild(side);
+
+  // Content
+  var cnt=el("div","cnt");
+  var tp=TOPICS.find(function(t){return t.id===S.active});
+  if(!tp){lay.appendChild(cnt);return lay}
+
+  // Topic header
+  var sh=el("div","sec head");var rw=elS("div","display:flex;justify-content:space-between;align-items:baseline");rw.appendChild(el("h2","",tp.title));rw.appendChild(elS("span","font-size:12px;color:var(--ac);font-weight:600",tp.time));sh.appendChild(rw);sh.appendChild(elS("div","font-size:12px;color:var(--mt);margin-top:2px","Lead: "+tp.lead));cnt.appendChild(sh);
+
+  // Attendance
+  if(tp.att){var as=el("div","sec");as.appendChild(el("h3","","Attendance"));var ag=el("div","attg");
+    ATTS.forEach(function(a){var lb=el("label","attl"+(M.att[a.n]?" ck":""));
+      var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!M.att[a.n];cb.onchange=function(){M.att[a.n]=!M.att[a.n];R()};lb.appendChild(cb);
+      var d=document.createElement("div");d.appendChild(el("div","nm",a.n));d.appendChild(el("div","ti",a.t));lb.appendChild(d);ag.appendChild(lb)});
+    as.appendChild(ag);cnt.appendChild(as)}
+
+  // Action items
+  if(tp.act){var ac=el("div","sec");
+    var ah=elS("div","display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px");
+    var h3=el("h3","","Follow-Up Tasks");if(M.notesFile)h3.textContent+=" (from "+M.notesFile+")";h3.style.margin="0";ah.appendChild(h3);
+    var btnGrp=elS("div","display:flex;gap:6px");
+    // Carry forward button
+    var cfb=elS("button","background:var(--al);color:var(--wn);border:1px solid rgba(240,160,48,.33);padding:3px 10px;border-radius:5px;font-size:11px;font-weight:600;cursor:pointer","Carry Forward");
+    cfb.title="Pull incomplete tasks from the most recent prior meeting";
+    cfb.onclick=function(){
+      var keys=getKeys();var priorKey=null;
+      for(var i=0;i<keys.length;i++){var kd=keys[i].replace("hsc:","");if(kd<S.date){priorKey=keys[i];break}}
+      if(!priorKey){toast("No prior meeting found in archive");return}
+      var priorRaw=localStorage.getItem(priorKey);
+      if(!priorRaw){toast("Could not load prior meeting data");return}
+      var prior=JSON.parse(priorRaw);var priorTasks=prior.tasks||[];
+      var existing=M.tasks.map(function(t){return t.t});
+      var added=0;
+      for(var j=0;j<priorTasks.length;j++){
+        var pt=priorTasks[j];
+        if((pt.status==="not-started"||pt.status==="in-progress")&&existing.indexOf(pt.t)<0){
+          M.tasks.push({t:pt.t,ow:pt.ow,status:pt.status,id:"cf"+Date.now()+j,fromNotes:pt.fromNotes,carryForward:true});
+          added++;
+        }
+      }
+      if(added>0){toast(added+" tasks carried forward from "+priorKey.replace("hsc:",""))}
+      else{toast("No new incomplete tasks to carry forward")}
+      R();
+    };
+    btnGrp.appendChild(cfb);
+    var ab=elS("button","background:var(--sf);color:var(--ac);border:1px solid rgba(212,168,67,.33);padding:3px 10px;border-radius:5px;font-size:11px;font-weight:600;cursor:pointer","+ Add");
+    ab.onclick=function(){M.tasks.push({t:"",ow:"",status:"not-started",id:"m"+Date.now(),manual:true});R()};
+    btnGrp.appendChild(ab);ah.appendChild(btnGrp);ac.appendChild(ah);
+    if(M.tasks.length===0)ac.appendChild(elS("p","font-size:12px;color:var(--dm);font-style:italic","No tasks yet. Upload prior meeting notes or add manually."));
+    M.tasks.forEach(function(item,idx){
+      var row=el("div","trow");
+      var sel=document.createElement("select");sel.style.color=item.status==="complete"?"var(--ok)":item.status==="in-progress"?"var(--wn)":"var(--mt)";
+      [{v:"not-started",l:"Not Started"},{v:"in-progress",l:"In Progress"},{v:"complete",l:"Complete"}].forEach(function(o){var op=document.createElement("option");op.value=o.v;op.textContent=o.l;op.selected=item.status===o.v;sel.appendChild(op)});
+      sel.onchange=function(){M.tasks[idx].status=this.value;R()};row.appendChild(sel);
+      var bd=elS("div","flex:1");
+      if(item.manual){var inp=document.createElement("input");inp.value=item.t;inp.placeholder="Action item...";inp.style.cssText="width:100%;background:var(--sf);border:1px solid var(--bd);color:var(--tx);padding:4px 8px;border-radius:4px;font-size:12px";inp.oninput=function(){M.tasks[idx].t=this.value};bd.appendChild(inp)}
+      else{var tx=elS("div","font-size:12px;line-height:1.4",item.t);if(item.status==="complete"){tx.style.color="var(--dm)";tx.style.textDecoration="line-through"}bd.appendChild(tx)}
+      var owLine=elS("div","font-size:10px;margin-top:2px");
+      owLine.appendChild(elS("span","color:var(--ac);font-weight:600","Owner: "+(item.ow||"-")));
+      if(item.carryForward){owLine.appendChild(elS("span","margin-left:8px;font-size:9px;padding:1px 6px;border-radius:4px;background:rgba(240,160,48,.15);color:var(--wn);font-weight:600","Carried Forward"))}
+      bd.appendChild(owLine);row.appendChild(bd);
+      var rm=elS("button","background:none;border:none;color:var(--dn);opacity:.5;font-size:13px;flex-shrink:0","x");rm.onclick=function(){M.tasks.splice(idx,1);R()};row.appendChild(rm);ac.appendChild(row)});
+    cnt.appendChild(ac);
+    // Discussion notes
+    if(M.disc.length>0){var ds=el("div","sec");ds.appendChild(el("h3","","Prior Meeting Discussion Notes ("+M.disc.length+")"));
+      M.disc.forEach(function(n){ds.appendChild(elS("div","font-size:11px;color:var(--mt);padding:2px 0;line-height:1.5","- "+n))});cnt.appendChild(ds)}}
+
+  // Payroll / Workforce
+  if(tp.pay){
+    var depts=getDepts();var tot=getTot();var emps=getEmps();
+    // Dept summary table
+    var ps=el("div","sec");ps.appendChild(el("h3","","HSC Department / Shift Analysis"));
+    ps.appendChild(elS("div","font-size:11px;color:var(--dm);margin-bottom:10px",tot.emp+" employees"+(M.payrollFile?" | Source: "+M.payrollFile:" | Default data (upload .xlsx to replace)")));
+    var ox=el("div","ox");var tb=document.createElement("table");tb.className="dep";
+    var thead=document.createElement("thead");var thr=document.createElement("tr");thr.style.background="var(--ny)";
+    ["Dept","Emp","Reg","OT","Total","OT%","Status","Avg OT","OT Earn","OT Prem","Ann Prem","Hire vs OT"].forEach(function(h){thr.appendChild(el("th","",h))});
+    thead.appendChild(thr);tb.appendChild(thead);
+    var tbody=document.createElement("tbody");
+    depts.forEach(function(d){var tr=document.createElement("tr");
+      [d.fn,d.emp,d.reg,d.ot,d.tot,d.pct+"%",d.st,d.avgOt,money(d.otE),money(d.otP),money(d.annP),"OT cheaper"].forEach(function(v,i){
+        var td=document.createElement("td");if(i===3)td.style.fontWeight="600";if(i===5)td.style.cssText="color:"+stCol(d.st)+";font-weight:600";
+        if(i===6){td.innerHTML="<span style='font-size:8px;padding:1px 5px;border-radius:4px;font-weight:700;color:"+stCol(d.st)+"'>"+v+"</span>"}
+        else if(i===11){td.style.cssText="font-size:8px;color:var(--ok)";td.textContent=v}else td.textContent=String(v);
+        tr.appendChild(td)});tbody.appendChild(tr)});
+    tb.appendChild(tbody);
+    var tfoot=document.createElement("tfoot");var tfr=document.createElement("tr");
+    ["TOTAL",tot.emp,tot.reg,tot.ot,tot.tot,tot.pct+"%","",tot.avgOt,money(tot.otE),money(tot.otP),money(tot.annP),""].forEach(function(v,i){
+      var td=document.createElement("td");td.textContent=String(v);if(i===5)td.style.color="var(--dn)";tfr.appendChild(td)});
+    tfoot.appendChild(tfr);tb.appendChild(tfoot);ox.appendChild(tb);ps.appendChild(ox);
+    // KPIs
+    var kpg=el("div","kpg");
+    [{l:"Employees",v:tot.emp},{l:"Regular Hrs",v:tot.reg},{l:"OT Hrs",v:tot.ot},{l:"OT %",v:tot.pct+"%",w:1},{l:"OT Earnings",v:money(tot.otE)},{l:"Ann Premium",v:money(tot.annP),w:1}].forEach(function(s){
+      var k=el("div","kp");var b=el("b","",String(s.v));if(s.w)b.className="w";k.appendChild(b);k.appendChild(el("small","",s.l));kpg.appendChild(k)});
+    ps.appendChild(kpg);cnt.appendChild(ps);
+
+    // OT Classification
+    var cs=el("div","sec");cs.appendChild(el("h3","","OT Classification by Employee"));
+    var lg=elS("div","display:flex;gap:14px;margin-bottom:12px;font-size:11px");
+    [{c:"var(--pl)",l:"Planned"},{c:"var(--up)",l:"Unplanned"},{c:"var(--sr)",l:"Structural"}].forEach(function(x){
+      var li=elS("div","display:flex;align-items:center;gap:4px");li.appendChild(elS("div","width:10px;height:10px;border-radius:2px;background:"+x.c));li.appendChild(elS("span","color:var(--mt)",x.l));lg.appendChild(li)});
+    cs.appendChild(lg);
+    var dtots=calcDeptTots();
+    depts.forEach(function(dept){
+      var demps=emps.filter(function(e){return e.d===dept.id});var tots=dtots[dept.id]||{pl:0,unp:0,str:0,uc:0};var isXp=S.xp[dept.id];
+      var dr=el("div","drow");
+      var dh=el("button","dhdr");dh.style.background=isXp?"var(--sf)":"var(--al)";
+      var dl=elS("div","text-align:left");dl.appendChild(elS("div","font-size:12px;font-weight:600;color:var(--wh)",(isXp?"v ":"> ")+dept.fn));dl.appendChild(elS("div","font-size:10px;color:var(--dm)",dept.emp+" emp"));dh.appendChild(dl);
+      var drt=elS("div","display:flex;gap:8px;align-items:center");drt.appendChild(elS("span","font-size:11px;font-weight:600;color:var(--wh)",dept.ot+"h"));drt.appendChild(elS("span","font-size:11px;font-weight:600;color:"+stCol(dept.st),dept.pct+"%"));dh.appendChild(drt);
+      dh.onclick=function(){S.xp[dept.id]=!S.xp[dept.id];R()};dr.appendChild(dh);
+      if(dept.ot>0){var bar=el("div","obar");
+        bar.appendChild(elS("div","width:"+(tots.pl/dept.ot*100)+"%;background:var(--pl)"));
+        bar.appendChild(elS("div","width:"+(tots.unp/dept.ot*100)+"%;background:var(--up)"));
+        bar.appendChild(elS("div","width:"+(tots.str/dept.ot*100)+"%;background:var(--sr)"));
+        bar.appendChild(elS("div","flex:1;background:var(--bd)"));dr.appendChild(bar)}
+      var os=el("div","osub");
+      os.appendChild(elS("span","color:var(--pl)","Planned: "+tots.pl.toFixed(1)+"h"));os.appendChild(elS("span","color:var(--up)","Unplanned: "+tots.unp.toFixed(1)+"h"));os.appendChild(elS("span","color:var(--sr)","Structural: "+tots.str.toFixed(1)+"h"));dr.appendChild(os);
+      if(isXp){var tw=elS("div","padding:4px 8px");var et=document.createElement("table");et.className="emp";
+        var eth=document.createElement("thead");var etr=document.createElement("tr");["Employee","Reg","OT","Planned","Unplanned","Structural","Notes"].forEach(function(h){var th2=el("th","",h);if(h==="Notes"){th2.style.textAlign="left";th2.style.minWidth="120px"}etr.appendChild(th2)});eth.appendChild(etr);et.appendChild(eth);
+        var etb=document.createElement("tbody");
+        demps.forEach(function(emp){var r=document.createElement("tr");
+          r.appendChild(elS("td","text-align:left",emp.n));r.appendChild(elS("td","color:var(--mt)",String(emp.r)));r.appendChild(elS("td","font-weight:"+(emp.o>0?"600":"400")+";color:"+(emp.o>0?"var(--wh)":"var(--dm)"),String(emp.o)));
+          ["planned","unplanned","structural"].forEach(function(type){var td=document.createElement("td");
+            if(emp.o>0){var cb=document.createElement("input");cb.type="checkbox";cb.checked=M.cls[emp.n]===type;cb.style.accentColor=type==="planned"?"var(--pl)":type==="unplanned"?"var(--up)":"var(--sr)";cb.style.cursor="pointer";
+              cb.onchange=(function(nm,tp){return function(){M.cls[nm]=M.cls[nm]===tp?"":tp;R()}})(emp.n,type);td.appendChild(cb)}
+            else td.appendChild(elS("span","color:var(--dm)","-"));r.appendChild(td)});
+          // Notes column
+          var ntd=document.createElement("td");ntd.style.textAlign="left";
+          if(emp.o>0){var ni=document.createElement("input");ni.type="text";ni.value=M.empNotes[emp.n]||"";ni.placeholder="Reason for OT...";ni.style.cssText="width:100%;min-width:100px;background:var(--bg);border:1px solid var(--bd);color:var(--tx);padding:3px 6px;border-radius:3px;font-size:10px";
+            ni.oninput=(function(nm){return function(){M.empNotes[nm]=this.value}})(emp.n);ntd.appendChild(ni)}
+          else ntd.appendChild(elS("span","color:var(--dm)","-"));
+          r.appendChild(ntd);
+          etb.appendChild(r)});
+        et.appendChild(etb);tw.appendChild(et);dr.appendChild(tw)}
+      cs.appendChild(dr)});
+    var grd=calcGrand(dtots);var gt=el("div","gtot");
+    gt.appendChild(elS("span","color:var(--wh)","Total: "+tot.ot+"h"));gt.appendChild(elS("span","color:var(--pl)","Planned: "+grd.pl.toFixed(1)+"h"));gt.appendChild(elS("span","color:var(--up)","Unplanned: "+grd.unp.toFixed(1)+"h"));gt.appendChild(elS("span","color:var(--sr)","Structural: "+grd.str.toFixed(1)+"h"));
+    cs.appendChild(gt);cnt.appendChild(cs)}
+
+  // Fields
+  if(tp.flds.length>0){var fs=el("div","sec");tp.flds.forEach(function(f){var fg=el("div","fg");fg.appendChild(el("label","",f.l));
+    if(f.ta){var ta=document.createElement("textarea");ta.rows=3;ta.value=M.fd[tp.id+"."+f.k]||"";ta.oninput=function(){M.fd[tp.id+"."+f.k]=this.value};fg.appendChild(ta)}
+    else{var inp=document.createElement("input");inp.value=M.fd[tp.id+"."+f.k]||"";inp.oninput=function(){M.fd[tp.id+"."+f.k]=this.value};fg.appendChild(inp)}
+    fs.appendChild(fg)});cnt.appendChild(fs)}
+
+  lay.appendChild(cnt);return lay;
+}
+
+// === AGENDA VIEW ===
+function agendaView(){
+  var w=el("div","aw");var bn=el("div","abn");
+  bn.innerHTML="<h1>WEEKLY MANAGER MEETING AGENDA</h1><p style='font-size:13px;color:var(--mt);font-style:italic;margin-top:4px'>Hutchinson Salt Co. Operations</p>";
+  var mt=elS("div","display:flex;gap:16px;margin-top:10px;flex-wrap:wrap;font-size:12px");mt.appendChild(elS("span","color:var(--ac);font-weight:600",fmtD(S.date)));mt.appendChild(elS("span","color:var(--mt)","2:00 PM - Mine Conference Room"));bn.appendChild(mt);
+  var al=elS("div","margin-top:10px;font-size:11px");
+  var pres=ATTS.filter(function(a){return M.att[a.n]}).map(function(a){return a.n});
+  var abs=ATTS.filter(function(a){return!M.att[a.n]}).map(function(a){return a.n});
+  al.appendChild(elS("span","color:var(--ok);font-weight:600","Present: "));al.appendChild(elS("span","",pres.join(", ")||"None"));
+  if(abs.length>0){al.appendChild(elS("span","margin-left:16px;color:var(--wn);font-weight:600","Absent: "));al.appendChild(elS("span","color:var(--mt)",abs.join(", ")))}
+  bn.appendChild(al);w.appendChild(bn);
+
+  var bd=el("div","abdy");var dtots=calcDeptTots();var grd=calcGrand(dtots);var depts=getDepts();var tot=getTot();
+
+  TOPICS.forEach(function(tp){
+    var div=el("div","atop");var hdr=elS("div","margin-bottom:6px");
+    hdr.innerHTML="<span class='ast' style='background:rgba(212,168,67,.07);padding:2px 6px;border-radius:4px;display:inline;text-transform:none'>"+tp.time+"</span> <b style='font-size:14px;color:var(--wh);margin-left:4px'>"+tp.title+"</b> <i style='font-size:11px;color:var(--dm);margin-left:4px'>- "+tp.lead+"</i>";
+    div.appendChild(hdr);
+
+    // Action items
+    if(tp.act&&M.tasks.length>0){var sec=el("div","asec");sec.appendChild(el("div","ast","Follow-Up Tasks"+(M.notesFile?" ("+M.notesFile+")":"")));
+      M.tasks.forEach(function(item){var r=elS("div","display:flex;align-items:center;gap:6px;padding:3px 0;font-size:12px");
+        r.appendChild(elS("span","",item.status==="complete"?"[done]":item.status==="in-progress"?"[wip]":"[ ]"));
+        var tx=elS("span","flex:1",item.t);if(item.status==="complete"){tx.style.color="var(--dm)";tx.style.textDecoration="line-through"}r.appendChild(tx);
+        r.appendChild(elS("span","font-size:10px;color:var(--ac);font-weight:600","("+item.ow+")"));sec.appendChild(r)});div.appendChild(sec)}
+
+    // Payroll in agenda
+    if(tp.pay){
+      // Dept table
+      var ds=el("div","asec");ds.appendChild(el("div","ast","HSC Department / Shift Analysis"+(M.payrollFile?" - "+M.payrollFile:"")));
+      var ox=el("div","ox");var tb=document.createElement("table");tb.className="dep";
+      var thead=document.createElement("thead");var thr=document.createElement("tr");thr.style.background="var(--ny)";
+      ["Dept","Emp","Reg","OT","Total","OT%","Status","Avg OT","OT Earn","OT Prem","Ann Prem"].forEach(function(h){thr.appendChild(el("th","",h))});thead.appendChild(thr);tb.appendChild(thead);
+      var tbody=document.createElement("tbody");
+      depts.forEach(function(d){var tr=document.createElement("tr");
+        [d.fn,d.emp,d.reg,d.ot,d.tot,d.pct+"%",d.st,d.avgOt,money(d.otE),money(d.otP),money(d.annP)].forEach(function(v,i){
+          var td=document.createElement("td");td.textContent=String(v);if(i===3)td.style.fontWeight="600";if(i===5)td.style.cssText="color:"+stCol(d.st)+";font-weight:600";tr.appendChild(td)});
+        tbody.appendChild(tr)});tb.appendChild(tbody);
+      var tfoot=document.createElement("tfoot");var tfr=document.createElement("tr");
+      ["TOTAL",tot.emp,tot.reg,tot.ot,tot.tot,tot.pct+"%","",tot.avgOt,money(tot.otE),money(tot.otP),money(tot.annP)].forEach(function(v,i){
+        var td=document.createElement("td");td.textContent=String(v);if(i===5)td.style.color="var(--dn)";tfr.appendChild(td)});tfoot.appendChild(tfr);tb.appendChild(tfoot);
+      ox.appendChild(tb);ds.appendChild(ox);div.appendChild(ds);
+
+      // OT classification summary
+      var cs=el("div","asec");cs.appendChild(el("div","ast","OT Classification Summary"));
+      var ct=document.createElement("table");ct.style.cssText="width:100%;border-collapse:collapse;font-size:11px";
+      var cth=document.createElement("thead");var ctr=document.createElement("tr");
+      [{l:"Department",c:"var(--ac)",a:"left"},{l:"OT Hrs",c:"var(--ac)"},{l:"Planned",c:"var(--pl)"},{l:"Unplanned",c:"var(--up)"},{l:"Structural",c:"var(--sr)"}].forEach(function(h){
+        var th=document.createElement("th");th.textContent=h.l;th.style.cssText="text-align:"+(h.a||"right")+";padding:3px 6px;border-bottom:1px solid rgba(212,168,67,.27);color:"+h.c+";font-size:10px";ctr.appendChild(th)});
+      cth.appendChild(ctr);ct.appendChild(cth);var ctb=document.createElement("tbody");
+      depts.forEach(function(d){var t=dtots[d.id]||{pl:0,unp:0,str:0};var r=document.createElement("tr");
+        r.appendChild(elS("td","padding:3px 6px;text-align:left",d.fn));r.appendChild(elS("td","padding:3px 6px;font-weight:600",d.ot+"h"));
+        r.appendChild(elS("td","padding:3px 6px;color:var(--pl)",(t.pl||0).toFixed(1)));r.appendChild(elS("td","padding:3px 6px;color:var(--up)",(t.unp||0).toFixed(1)));r.appendChild(elS("td","padding:3px 6px;color:var(--sr)",(t.str||0).toFixed(1)));ctb.appendChild(r)});
+      ct.appendChild(ctb);cs.appendChild(ct);
+      var gtl=elS("div","margin-top:6px;display:flex;gap:12px;font-size:11px;font-weight:600");
+      gtl.appendChild(elS("span","color:var(--wh)","Total: "+tot.ot+"h"));gtl.appendChild(elS("span","color:var(--pl)","Planned: "+grd.pl.toFixed(1)+"h"));gtl.appendChild(elS("span","color:var(--up)","Unplanned: "+grd.unp.toFixed(1)+"h"));gtl.appendChild(elS("span","color:var(--sr)","Structural: "+grd.str.toFixed(1)+"h"));
+      cs.appendChild(gtl);
+      // Employee OT notes in agenda (only show employees with notes)
+      var hasAnyNotes=false;var empsA=getEmps();
+      empsA.forEach(function(e){if(M.empNotes[e.n])hasAnyNotes=true});
+      if(hasAnyNotes){
+        var nd=elS("div","margin-top:10px");nd.appendChild(elS("div","font-size:10px;font-weight:700;color:var(--ac);text-transform:uppercase;margin-bottom:6px","OT Notes by Employee"));
+        var nt=document.createElement("table");nt.style.cssText="width:100%;border-collapse:collapse;font-size:11px";
+        var nth=document.createElement("thead");var ntr=document.createElement("tr");
+        [{l:"Employee",a:"left"},{l:"Dept",a:"left"},{l:"OT Hrs"},{l:"Type"},{l:"Notes",a:"left"}].forEach(function(h){
+          var th=document.createElement("th");th.textContent=h.l;th.style.cssText="text-align:"+(h.a||"right")+";padding:3px 6px;border-bottom:1px solid rgba(212,168,67,.27);color:var(--ac);font-size:10px";ntr.appendChild(th)});
+        nth.appendChild(ntr);nt.appendChild(nth);
+        var ntb=document.createElement("tbody");
+        empsA.forEach(function(e){
+          if(!M.empNotes[e.n])return;
+          var dept=depts.find(function(d){return d.id===e.d});
+          var r=document.createElement("tr");
+          r.appendChild(elS("td","padding:3px 6px;text-align:left;font-weight:500",e.n));
+          r.appendChild(elS("td","padding:3px 6px;text-align:left;color:var(--mt);font-size:10px",dept?dept.fn:e.d));
+          r.appendChild(elS("td","padding:3px 6px;font-weight:600",e.o+"h"));
+          var cls=M.cls[e.n]||"";r.appendChild(elS("td","padding:3px 6px;color:"+(cls==="planned"?"var(--pl)":cls==="unplanned"?"var(--up)":cls==="structural"?"var(--sr)":"var(--dm)"),cls||"-"));
+          r.appendChild(elS("td","padding:3px 6px;text-align:left;color:var(--tx)",M.empNotes[e.n]));
+          ntb.appendChild(r)});
+        nt.appendChild(ntb);nd.appendChild(nt);cs.appendChild(nd)}
+      div.appendChild(cs)}
+
+    // Field data
+    var hasD=tp.flds.some(function(f){return M.fd[tp.id+"."+f.k]});
+    if(hasD){var fd=elS("div","margin-top:4px");tp.flds.forEach(function(f){var v=M.fd[tp.id+"."+f.k];if(!v)return;
+      var d=elS("div","margin-bottom:4px");d.appendChild(elS("span","font-size:11px;font-weight:600;color:var(--st)",f.l+": "));d.appendChild(elS("span","font-size:12px;white-space:pre-wrap",v));fd.appendChild(d)});div.appendChild(fd)}
+    bd.appendChild(div)});
+
+  // Discussion notes
+  if(M.disc.length>0){var ds=el("div","asec");ds.style.marginTop="8px";ds.appendChild(el("div","ast","Prior Meeting Discussion Summary ("+M.disc.length+" items)"));
+    M.disc.forEach(function(n){ds.appendChild(elS("div","font-size:11px;color:var(--mt);padding:2px 0","- "+n))});bd.appendChild(ds)}
+
+  w.appendChild(bd);var ft=el("div","aftr");ft.appendChild(elS("span","","Confidential - Internal Use Only"));ft.appendChild(elS("span","","Hutchinson Salt Co."));w.appendChild(ft);return w;
+}
+
+// === ARCHIVE VIEW ===
+function archiveView(){
+  var w=document.createElement("div");w.appendChild(elS("h2","font-size:18px;font-weight:700;color:var(--wh);margin-bottom:16px","Meeting Archive"));
+  var keys=getKeys();
+  if(keys.length===0){w.appendChild(elS("p","color:var(--mt)","No meetings saved yet."));return w}
+  var g=el("div","argr");
+  keys.forEach(function(k){var d=k.replace("hsc:","");var c=el("div","arcd");
+    var btn=elS("button","background:none;border:none;cursor:pointer;text-align:left;padding:0;width:100%;color:var(--tx);font-family:inherit");
+    btn.appendChild(elS("div","font-size:14px;font-weight:600;color:var(--wh)",fmtD(d)));btn.appendChild(elS("div","margin-top:6px;font-size:10px;color:var(--ac);font-weight:600","View Agenda"));
+    btn.onclick=function(){S.date=d;S.uploadDate=d;loadMeeting(d);S.view="agenda";R()};c.appendChild(btn);
+    var dl=elS("button","position:absolute;top:10px;right:10px;background:none;border:none;color:var(--dm);cursor:pointer;opacity:.5;font-size:12px","del");
+    dl.onclick=function(){localStorage.removeItem(k);var ks=getKeys().filter(function(x){return x!==k});localStorage.setItem("hsc-keys",JSON.stringify(ks));R()};c.appendChild(dl);g.appendChild(c)});
+  w.appendChild(g);return w;
+}
+
+// Init
+loadMeeting(S.date);R();
+</script>
+</body>
+</html>
